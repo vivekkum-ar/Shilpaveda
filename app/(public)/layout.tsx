@@ -1,0 +1,10 @@
+import Navbar from "./_components/Navbar";
+
+export default function LayoutPublic({children}:{children:React.ReactNode;}){
+  return (
+    <div className="min-h-screen flex flex-col">
+      <Navbar></Navbar>
+      <main className="container mx-auto px-4 md:px-8">{children}</main>
+    </div>
+  );
+}
