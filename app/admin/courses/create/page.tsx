@@ -20,6 +20,7 @@ import slugify from "slugify";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { RichTextEditor } from "@/components/rich-text-editor/Editor";
+import { Uploader } from "@/components/file-uploader/Uploader";
 const CourseCreationPage = () => {
   const form = useForm<CourseSchemaType>({
     resolver: zodResolver(courseSchema),
@@ -143,15 +144,7 @@ const CourseCreationPage = () => {
                   render={({ field, fieldState }) => (
                     <Field data-invalid={fieldState.invalid}>
                       <FieldLabel htmlFor={field.name}>Description</FieldLabel>
-                      <RichTextEditor></RichTextEditor>
-                      {/* <Textarea
-                        {...field}
-                        id={field.name}
-                        placeholder="Description"
-                        aria-invalid={fieldState.invalid}
-                        className="min-h-30"
-                      /> */}
-
+                      <RichTextEditor field={field} />
                       {fieldState.invalid && (
                         <FieldError errors={[fieldState.error]} />
                       )}
@@ -166,14 +159,13 @@ const CourseCreationPage = () => {
                       <FieldLabel htmlFor={field.name}>
                         Thumbnail Image
                       </FieldLabel>
-
-                      <Input
+                      {/* <Input
                         {...field}
                         id={field.name}
                         placeholder="thumbnail url"
                         aria-invalid={fieldState.invalid}
-                      />
-
+                      /> */}
+                      <Uploader/>
                       {fieldState.invalid && (
                         <FieldError errors={[fieldState.error]} />
                       )}
